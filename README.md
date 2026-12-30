@@ -1,5 +1,16 @@
 # ShopAdmin
 
+<!-- DS9-visitor-intro -->
+**A storefront is only as useful as the operations behind it.**
+
+Explore the product catalogue, orders and fulfilment status in a local retail administration demo.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/shopadmin/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Commerce / Fulfilment** · PHP · Laravel · MySQL · Portfolio case study
 
 > E-commerce administration dashboard for catalogue products, customer orders and fulfilment statuses.
