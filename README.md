@@ -1,5 +1,7 @@
 # ShopAdmin
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **E-commerce admin dashboard and order management — source code and local demo.**
 
