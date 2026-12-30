@@ -2,6 +2,10 @@
 
 # ShopAdmin — إدارة المتاجر
 
+
+![مخطط آلية عمل ShopAdmin](docs/portfolio-cover.svg)
+
+
 **الحلول الرقمية 9 | حلول برمجية قابلة للاستكشاف**
 
 [النسخة الإنجليزية](README.md) · [تحميل الشفرة المصدرية](https://github.com/shakaleita/shopadmin/archive/refs/heads/main.zip) · [نتائج الاختبارات](https://github.com/shakaleita/shopadmin/actions)
