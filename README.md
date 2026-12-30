@@ -1,5 +1,11 @@
 # ShopAdmin
 
+<!-- DS9-discovery -->
+**E-commerce admin dashboard and order management — source code and local demo.**
+
+Product catalogue, order tracking and fulfilment status. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **A storefront is only as useful as the operations behind it.**
 
