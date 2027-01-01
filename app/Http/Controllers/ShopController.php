@@ -105,4 +105,22 @@ class ShopController {
    fclose($handle);
   }, 'shop-orders.csv', ['Content-Type'=>'text/csv; charset=UTF-8','Cache-Control'=>'no-store']);
  }
+ public function batchStatus(Request $request){
+  $data=$request->validate(['changes'=>'required|array|min:1|max:50','changes.*.id'=>'required|integer|min:1|distinct','changes.*.expected'=>'required|in:pending,processing,shipped,delivered,cancelled','changes.*.status'=>'required|in:pending,processing,shipped,delivered,cancelled']);
+  $changed=DB::transaction(function()use($data){
+   $allowed=['pending'=>['processing','cancelled'],'processing'=>['shipped','cancelled'],'shipped'=>['delivered'],'delivered'=>[],'cancelled'=>[]];
+   $count=0;
+   foreach(collect($data['changes'])->sortBy('id') as $line){
+    $order=Order::whereKey($line['id'])->lockForUpdate()->firstOrFail();
+    if($order->status!==$line['expected'])throw ValidationException::withMessages(['changes'=>'Order changed; review again']);
+    if($order->status===$line['status'])continue;
+    if(!in_array($line['status'],$allowed[$order->status]??[],true))throw ValidationException::withMessages(['changes'=>'Transition not allowed']);
+    $previous=$order->status;$order->update(['status'=>$line['status']]);
+    DB::table('order_status_events')->insert(['order_id'=>$order->id,'from_status'=>$previous,'to_status'=>$line['status'],'changed_at'=>now()]);
+    $count++;
+   }
+   return $count;
+  },3);
+  return response()->json(['processed'=>count($data['changes']),'changed'=>$changed]);
+ }
 }
