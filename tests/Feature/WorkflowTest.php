@@ -16,4 +16,18 @@ class OrderWorkflowTest extends TestCase {
   $this->post('/orders/'.$order->id.'/status',['status'=>'processing'])->assertRedirect();
   $this->assertSame('processing',$order->fresh()->status);
  }
+ public function test_atomic_order_batch(): void {
+  $this->post('/products',['sku'=>'BATCH-SHOP','name'=>'Demo','price_cents'=>100])->assertRedirect();
+  $p=Product::where('sku','BATCH-SHOP')->firstOrFail();
+  foreach(['A','B'] as $name)$this->post('/orders',['customer_name'=>$name,'customer_email'=>strtolower($name).'@example.com','product_id'=>$p->id,'quantity'=>1])->assertRedirect();
+  $orders=Order::orderBy('id')->get();$a=$orders[0];$b=$orders[1];
+  $changes=[['id'=>$a->id,'expected'=>'pending','status'=>'processing'],['id'=>$b->id,'expected'=>'pending','status'=>'delivered']];
+  $this->postJson('/api/orders/batch-status',['changes'=>$changes])->assertStatus(422);
+  $this->assertSame('pending',$a->fresh()->status);
+  $this->assertDatabaseMissing('order_status_events',['order_id'=>$a->id]);
+  $changes[1]['status']='processing';
+  $this->postJson('/api/orders/batch-status',['changes'=>$changes])->assertOk()->assertJson(['changed'=>2]);
+  $this->assertSame('processing',$a->fresh()->status);
+  $this->postJson('/api/orders/batch-status',['changes'=>$changes])->assertStatus(422);
+ }
 }
