@@ -13,3 +13,5 @@ Route::get('/api/export/shop-orders.csv',[ShopController::class,'export'])->name
 Route::get('/api/orders/{order}/history',[ShopController::class,'history'])->name('orders.history');
 
 Route::get('/api/fulfilment/report',[ShopController::class,'fulfilmentReport'])->name('shop.fulfilment-report');
+
+Route::post('/api/orders/batch-status',[ShopController::class,'batchStatus']);
